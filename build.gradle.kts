@@ -8,22 +8,22 @@ repositories {
 }
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     `java-library`
     `maven-publish`
     signing
     id("com.vanniktech.maven.publish") version "0.37.0"
-    id("org.jetbrains.dokka") version "2.2.0"
-    id("io.github.ben-manes.versions") version "0.66.0"
+    id("org.jetbrains.dokka") version "2.3.1"
+    id("io.github.ben-manes.versions") version "0.67.0"
 }
 
 group = "au.concepta"
 
-val junitVersion = "5.14.4"
+val junitVersion = "5.14.5"
 
 dependencies {
-    api("com.microsoft.playwright:playwright:1.64.0")
-    api("com.deque.html.axe-core:playwright:4.14.0")
+    api("com.microsoft.playwright:playwright:1.66.0")
+    api("com.deque.html.axe-core:playwright:4.14.1")
 
     // We use these as `api` as our main code is a testing framework itself
     api(kotlin("test"))
