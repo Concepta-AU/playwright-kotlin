@@ -310,7 +310,9 @@ abstract class Application<T: ApplicationPage<T>>: AutoCloseable {
                 } else {
                     val folders = hierarchicalName.dropLast(1)
                     val file = hierarchicalName.last()
+                    // absolute: a 1.66.1 driver refuses a relative trace path, which an older client passes on unchanged
                     val traceLoc = folders.fold(Path.of("traces")) { acc, cur -> acc.resolve(cur) }.resolve("$file.zip")
+                        .toAbsolutePath()
                     context.tracing().stop(Tracing.StopOptions().setPath(traceLoc))
                 }
             }
