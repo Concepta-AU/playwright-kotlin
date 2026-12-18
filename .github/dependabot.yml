@@ -1,0 +1,28 @@
+# Weekly version updates for the Gradle build (dependencies, plugins and the wrapper) and the workflows' actions.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    # Give a fresh release a few days to be pulled or patched before it is proposed.
+    cooldown:
+      default-days: 3
+    groups:
+      # Minor and patch updates arrive as one pull request; a major update keeps its own.
+      gradle-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # JUnit stays on 5.x, as the dependencyUpdates task in build.gradle.kts also holds it.
+      - dependency-name: "org.junit.jupiter:*"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]
