@@ -22,7 +22,7 @@ group = "au.concepta"
 val junitVersion = "5.14.5"
 
 dependencies {
-    api("com.microsoft.playwright:playwright:1.66.0")
+    api("com.microsoft.playwright:playwright:1.66.1")
     api("com.deque.html.axe-core:playwright:4.14.1")
 
     // We use these as `api` as our main code is a testing framework itself
