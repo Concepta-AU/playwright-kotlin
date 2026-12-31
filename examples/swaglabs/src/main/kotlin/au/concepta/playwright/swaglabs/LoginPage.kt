@@ -3,6 +3,7 @@ package au.concepta.playwright.swaglabs
 import com.microsoft.playwright.Locator
 import com.microsoft.playwright.Page
 import com.microsoft.playwright.options.AriaRole
+import au.concepta.playwright.enterText
 import au.concepta.playwright.util.*
 import org.junit.jupiter.api.Assertions.assertTrue
 
@@ -12,8 +13,8 @@ class LoginPage(
 ) : SwagLabsPage<LoginPage>(page, pageElement) {
 
     fun loginAs(username: String, password: String = "secret_sauce"): InventoryPage {
-        page.getByRole(AriaRole.TEXTBOX, name = "Username").fill(username)
-        page.getByRole(AriaRole.TEXTBOX, name = "Password").fill(password)
+        page.getByRole(AriaRole.TEXTBOX, name = "Username").enterText(username)
+        page.getByRole(AriaRole.TEXTBOX, name = "Password").enterText(password)
         page.getByRole(AriaRole.BUTTON, name = "Login").click()
         page.waitForLoadState()
         return InventoryPage(page, page.getByText("Products", exact = true))
@@ -24,8 +25,8 @@ class LoginPage(
     }
 
     fun loginAsWithError(username: String, password: String = "secret_sauce"): LoginPage {
-        page.getByRole(AriaRole.TEXTBOX, name = "Username").fill(username)
-        page.getByRole(AriaRole.TEXTBOX, name = "Password").fill(password)
+        page.getByRole(AriaRole.TEXTBOX, name = "Username").enterText(username)
+        page.getByRole(AriaRole.TEXTBOX, name = "Password").enterText(password)
         page.getByRole(AriaRole.BUTTON, name = "Login").click()
         page.waitForLoadState()
         return downcast()

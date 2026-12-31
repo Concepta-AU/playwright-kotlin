@@ -23,9 +23,15 @@ open class SwagLabsPage<T : ApplicationPage<T>>(
         }
     }
 
+    /**
+     * The title of the page called [text]. Every page has a title, so waiting for just any would accept the page
+     * being left.
+     */
+    protected fun pageTitle(text: String): Locator = page.locator("[data-test='title']", hasText = text)
+
     fun openBurgerMenu(): MenuOverlay {
         page.getByRole(AriaRole.BUTTON, name = "Open menu").click()
-        return MenuOverlay(page, page.getByRole(AriaRole.LINK, name = "Reset App State"))
+        return MenuOverlay(page, page.getByRole(AriaRole.BUTTON, name = "Reset App State"))
     }
 
     fun resetApp(): T {
@@ -35,7 +41,7 @@ open class SwagLabsPage<T : ApplicationPage<T>>(
 
     fun goToCart(): CartPage {
         page.locator("[data-test='shopping-cart-link']").click()
-        return CartPage(page, page.locator("[data-test='title']"))
+        return CartPage(page, pageTitle("Your Cart"))
     }
 
     fun openCart(): CartPage = goToCart()

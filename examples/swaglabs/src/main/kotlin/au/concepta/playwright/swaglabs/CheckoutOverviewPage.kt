@@ -40,14 +40,14 @@ class CheckoutOverviewPage(
 
     fun finishCheckout(): CheckoutCompletePage {
         page.locator("[data-test='finish']").click()
-        return CheckoutCompletePage(page, page.locator("[data-test='title']"))
+        return CheckoutCompletePage(page, pageTitle("Checkout: Complete!"))
     }
 
     fun finish(): CheckoutCompletePage = finishCheckout()
 
     fun cancelCheckout(): InventoryPage {
         page.locator("[data-test='cancel']").click()
-        return InventoryPage(page, page.locator("[data-test='title']"))
+        return InventoryPage(page, pageTitle("Products"))
     }
 
     fun backToProducts(): InventoryPage = cancelCheckout()

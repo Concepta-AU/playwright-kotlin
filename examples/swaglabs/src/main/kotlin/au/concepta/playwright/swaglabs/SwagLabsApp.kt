@@ -9,9 +9,10 @@ class SwagLabsApp : Application<LoginPage>() {
     override val defaultBaseUrl: String = "https://www.saucedemo.com/"
 
     override fun configureNewPage(page: Page) {
-        expectError("Failed to load resource: the server responded with a status of 401 (Unauthorized)")
-        expectError { it.contains("submit.backtrace.io") }
-        expectError("Failed to load resource: net::ERR_FAILED")
+        expect("Failed to load resource: the server responded with a status of 401 (Unauthorized)")
+        expect { it.contains("submit.backtrace.io") }
+        expect("Failed to load resource: net::ERR_FAILED")
+        expect("Permissions policy violation: unload is not allowed in this document.")
     }
 
     override fun getInitialApplicationPage(page: Page): LoginPage =

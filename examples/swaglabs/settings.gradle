@@ -1,1 +1,6 @@
 rootProject.name = "swaglabs"
+
+// Temporary: replaces the published library with the one in this repository, as the demo needs `recordDemo`,
+// `enterText` and `chooseOption`, which are not in a release yet. Remove this once they are, and update the version in
+// build.gradle.kts.
+includeBuild('../..')

@@ -32,7 +32,7 @@ class CartPage(
 
     fun startCheckout(): CheckoutInfoPage {
         page.locator("[data-test='checkout']").click()
-        return CheckoutInfoPage(page, page.locator("[data-test='title']"))
+        return CheckoutInfoPage(page, pageTitle("Checkout: Your Information"))
     }
 
     fun continueToCheckout(): CheckoutInfoPage = startCheckout()
