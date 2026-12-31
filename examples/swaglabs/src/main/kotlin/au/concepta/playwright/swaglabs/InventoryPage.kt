@@ -3,6 +3,7 @@ package au.concepta.playwright.swaglabs
 import com.microsoft.playwright.Locator
 import com.microsoft.playwright.Page
 import com.microsoft.playwright.options.AriaRole
+import au.concepta.playwright.chooseOption
 import au.concepta.playwright.util.*
 import org.junit.jupiter.api.Assertions.assertEquals
 
@@ -18,7 +19,6 @@ class InventoryPage(
             "lohi" to "Price (low to high)",
             "hilo" to "Price (high to low)"
         )
-        private val SORT_TEXT_TO_VALUE = SORT_VALUE_TO_TEXT.map { it.value to it.key }.toMap()
     }
 
     data class Product(val name: String, val price: String, val index: Int)
@@ -64,8 +64,7 @@ class InventoryPage(
     }
 
     fun selectSortOrder(order: String): InventoryPage {
-        val value = SORT_TEXT_TO_VALUE[order] ?: order
-        page.locator("select").selectOption(value)
+        page.locator("select").chooseOption(order)
         return downcast()
     }
 

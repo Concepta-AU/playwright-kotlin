@@ -12,7 +12,7 @@ class CheckoutCompletePage(
 
     fun goToProducts(): InventoryPage {
         page.locator("[data-test='back-to-products']").click()
-        return InventoryPage(page, page.locator("[data-test='title']"))
+        return InventoryPage(page, pageTitle("Products"))
     }
 
     fun backToProducts(): InventoryPage = goToProducts()

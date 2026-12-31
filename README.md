@@ -16,6 +16,7 @@ Documentation
 | [Getting Started](docs/getting-started.md) | Dependency setup, the Application / ApplicationPage / TestBase pattern, and extension functions |
 | [Running Tests](docs/running-tests.md) | Test execution, environment variables, traces, and accessibility checks |
 | [Soak Testing](docs/soak-testing.md) | Repeating a flow in one browser context to find retained DOM nodes, listeners and documents |
+| [Demo Videos](docs/demo-videos.md) | Scripting product demos with titles, captions and an animated cursor, and re-recording them per version |
 
 Find the latest version on [Maven Central](https://central.sonatype.com/artifact/au.concepta/playwright-kotlin).
 
@@ -31,6 +32,7 @@ The functionality added by this project includes:
    transport errors, so a network hiccup does not fail an unrelated test
  * measure what a repeated flow retains in the browser, so a single-page application's memory leaks can be caught
    by a test instead of by a user who kept a tab open all day
+ * script demo videos on top of the same page objects, so they can be re-recorded for each product version
  * document usage patterns that have proven successful in practice
  * provide a set of extension functions to make the Playwright API more concise
  * generate compact, multi-process safe unique identifiers for isolating test data in concurrent test runs
