@@ -139,17 +139,17 @@ abstract class Application<T: ApplicationPage<T>>: AutoCloseable {
     private fun startTest() {
         context = createContext()
         context.setDefaultTimeout(10_000.0)
-        if (recordTracing) {
-            context.tracing().start(
-                Tracing.StartOptions()
-                    .setScreenshots(true)
-                    .setSnapshots(true)
-            )
-        }
+        if (recordTracing) startTracing(screenshots = true)
         // the previous test's probe belongs to a context that has since been closed
         memoryProbe = null
         testRunning = true
     }
+
+    private fun startTracing(screenshots: Boolean) = context.tracing().start(
+        Tracing.StartOptions()
+            .setScreenshots(screenshots)
+            .setSnapshots(true)
+    )
 
     /**
      * Whether the console guard judges [message]. Page errors are always judged.
@@ -378,6 +378,30 @@ abstract class Application<T: ApplicationPage<T>>: AutoCloseable {
             }
         }
         return SoakResult(warmup, iterations, baseline, checkpoints, measureMemory())
+    }
+
+    /**
+     * Records [script] as a demo video named [name], and returns the file written.
+     *
+     * Recording begins on whatever page the browser is showing, so do anything the video should not show - logging
+     * in, setting up data - beforehand. If no test is running, one is started on the base URL.
+     *
+     * The script is ordinary test code: if the application no longer matches it, it fails like a test does. The video
+     * is only written once the script has completed, so a failure leaves any previous recording untouched.
+     *
+     * Tracing, if on (see [recordTracing]), restarts without its screenshots, since they would reduce the size of
+     * the recorded picture. The trace therefore covers the script, but not what came before it.
+     *
+     * @param name file name without extension; the directory comes from [options].
+     */
+    fun recordDemo(name: String, options: DemoOptions = DemoOptions(), script: Demo.() -> Unit): Path {
+        val page = getBrowserPage()
+        return Demo.record(page, name, options, releaseScreencast = {
+            if (recordTracing) {
+                context.tracing().stop()
+                startTracing(screenshots = false)
+            }
+        }, script)
     }
 
     /**
